@@ -1,0 +1,9 @@
+services:
+  devops-master:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: devops-master
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
