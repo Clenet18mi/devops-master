@@ -1,0 +1,17 @@
+# Configuration pour deploy.py
+excludes:
+  - .git
+  - __pycache__
+  - *.pyc
+  - node_modules
+  - .env
+  - *.log
+
+service_name: myapp
+
+pre_deploy:
+  - "cd /var/www/myapp && git pull"
+
+post_deploy:
+  - "cd /var/www/myapp && npm install"
+  - "cd /var/www/myapp && npm run build"
